@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>LPC Switchboard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="dispatch">
+    <div class="dispatch-brand">
+      <div class="dispatch-brand-name">LONGMONT POTION CASTLE</div>
+      <div class="dispatch-brand-sub">SWITCHBOARD DISPATCH</div>
+    </div>
+    <div class="dispatch-info">
+      <div class="dispatch-operator" id="operator">OPERATOR: ...</div>
+      <div class="dispatch-stats" id="stats">LOADING...</div>
+    </div>
+    <div class="dispatch-lights">
+      <div class="indicator"></div>
+      <div class="indicator"></div>
+      <div class="indicator"></div>
+    </div>
+  </header>
+
+  <div class="signal-feed">
+    <span class="signal-badge">SIG</span>
+    <p class="signal-text" id="signal">INITIALIZING LINE NOISE...</p>
+  </div>
+
+  <section class="intel-panel" aria-label="Transcript Search">
+    <div class="intel-search">
+      <input
+        id="searchInput"
+        class="intel-input"
+        type="search"
+        placeholder="SEARCH TRANSCRIPTS, TRACK TITLES, ALBUMS..."
+        autocomplete="off"
+      >
+      <button class="intel-btn" id="searchBtn" type="button">SEARCH</button>
+      <button class="intel-btn intel-btn--clear" id="searchClearBtn" type="button">CLEAR</button>
+    </div>
+    <div class="intel-status" id="searchStatus">TRANSCRIPT SEARCH INITIALIZING...</div>
+    <ul class="intel-results" id="searchResults"></ul>
+  </section>
+
+  <main class="main-area">
+    <section class="matrix-view" id="matrixView">
+      <div class="matrix-toolbar">
+        <span class="patch-count" id="patchCount">0 LINES PATCHED</span>
+        <div class="toolbar-actions">
+          <button class="tb-btn" id="patchAllBtn" type="button">PATCH ALL</button>
+          <button class="tb-btn" id="dropAllBtn" type="button">DROP ALL</button>
+          <button class="tb-btn tb-btn--run" id="runBtn" type="button">RUN</button>
+          <button class="tb-btn tb-btn--shuffle" id="shuffleBtn" type="button">SHUFFLE</button>
+        </div>
+      </div>
+      <div class="line-matrix" id="lineMatrix"></div>
+    </section>
+
+    <section class="calllog-view" id="calllogView" hidden>
+      <button class="back-link" id="backBtn" type="button">&larr; RETURN TO MATRIX</button>
+      <div id="calllog"></div>
+    </section>
+  </main>
+
+  <footer class="console">
+    <div class="console-top">
+      <div class="console-readout">
+        <div class="console-label">ACTIVE LINE</div>
+        <div class="console-track" id="consoleTrack">NO SIGNAL</div>
+        <div class="console-chain" id="consoleChain">CHAIN DORMANT</div>
+      </div>
+      <div class="console-transport">
+        <button class="transport-btn" id="prevBtn" type="button">BACK</button>
+        <button class="transport-btn transport-btn--skip" id="skipBackBtn" type="button">-15</button>
+        <button class="transport-btn transport-btn--engage" id="engageBtn" type="button">ENGAGE</button>
+        <button class="transport-btn transport-btn--skip" id="skipFwdBtn" type="button">+15</button>
+        <button class="transport-btn" id="nextBtn" type="button">FWD</button>
+      </div>
+    </div>
+    <div class="console-seek">
+      <input type="range" id="seekBar" min="0" max="1000" value="0" step="1" class="seek-range">
+      <span class="seek-time" id="seekTime">0:00 / 0:00</span>
+    </div>
+    <div class="console-transcript" id="consoleTranscript">
+      <div class="console-transcript-label">LIVE TRANSCRIPT</div>
+      <div class="console-transcript-line" id="consoleTranscriptLine">NO TRACK PLAYING.</div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.gitignore
+.DS_Store
+
+.uv-cache/
+.venv*/
+__pycache__/
+
+audio/*
+!audio/.gitkeep
+transcripts/*
+!transcripts/index.json

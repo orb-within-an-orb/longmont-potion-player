@@ -1,0 +1,20 @@
+services:
+  lpc-player:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: longmont-potion-player:latest
+    container_name: longmont-potion-player
+    ports:
+      - "${LPC_PUBLIC_PORT:-8000}:8000"
+    environment:
+      LPC_HOST: "0.0.0.0"
+      LPC_PORT: "8000"
+      LPC_ROOT_DIR: "/app"
+      LPC_DB_PATH: "/app/transcripts/transcripts.db"
+      LPC_INDEX_PATH: "/app/transcripts/index.json"
+      LPC_AUDIO_DIR: "/audio"
+    volumes:
+      - ./:/app
+      - "${LPC_AUDIO_HOST_PATH:-./audio}:/audio:ro"
+    restart: unless-stopped
